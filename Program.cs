@@ -6,70 +6,63 @@ class Program
 {
     static void Main()
     {
-        // LISTA
-        List<string> lista = new List<string>();
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-        lista.Add("Juan");
-        lista.Add("Pedro");
-        lista.Add("Maria");
+        // LISTA (Enemigos activos en la línea temporal actual)
+        List<string> enemigosActivos = new List<string>();
+        enemigosActivos.Add("Centinela de Patrulla");
+        enemigosActivos.Add("Espectro de Grieta");
+        enemigosActivos.Add("Autómata del Reloj");
 
-        Console.WriteLine("=== LISTA ===");
-
-        foreach (string nombre in lista)
+        Console.WriteLine("=== ENEMIGOS ACTIVOS EN LA ZONA ===");
+        foreach (string enemigo in enemigosActivos)
         {
-            Console.WriteLine(nombre);
+            Console.WriteLine("- " + enemigo);
         }
+        // PILA (Historial de movimientos de Cronos para deshacer / rebobinar)
+        Stack<string> historialMovimientos = new Stack<string>();
+        historialMovimientos.Push("Avanzar en Línea Base");
+        historialMovimientos.Push("Saltar Grieta Temporal");
+        historialMovimientos.Push("Agacharse ante Patrulla");
 
+        Console.WriteLine("\n=== PILA DE MOVIMIENTOS (DESHACER) ===");
+        Console.WriteLine("Se deshace el último movimiento de Cronos: " + historialMovimientos.Pop());
+        Console.WriteLine("Movimiento ahora en la cima: " + historialMovimientos.Peek());
 
-        // PILA
-        Stack<string> pila = new Stack<string>();
+        // COLA (Oleadas o eventos temporales en orden de llegada)
+        Queue<string> eventosTemporales = new Queue<string>();
+        eventosTemporales.Enqueue("Oleada 1: Incursión de Centinelas");
+        eventosTemporales.Enqueue("Oleada 2: Tormenta de Paradojas");
+        eventosTemporales.Enqueue("Oleada 3: Colapso del Péndulo");
 
-        pila.Push("Primero");
-        pila.Push("Segundo");
-        pila.Push("Tercero");
+        Console.WriteLine("\n=== COLA DE EVENTOS TEMPORALES ===");
+        Console.WriteLine("Se activa el siguiente evento: " + eventosTemporales.Dequeue());
+        Console.WriteLine("Próximo evento en espera: " + eventosTemporales.Peek());
 
-        Console.WriteLine("\n=== PILA ===");
-        Console.WriteLine("Sale: " + pila.Pop());
+        // DICCIONARIO (Datos de Cronos y reliquia equipada por clave)
+        Dictionary<string, string> datosCronos = new Dictionary<string, string>();
+        datosCronos.Add("Protagonista", "Cronos");
+        datosCronos.Add("LineaTemporal", "Alfa-01");
+        datosCronos.Add("Reliquia", "Cristal de Rebobinado");
 
+        Console.WriteLine("\n=== ESTADO DE CRONOS (DICCIONARIO) ===");
+        Console.WriteLine("Personaje: " + datosCronos["Protagonista"]);
+        Console.WriteLine("Línea temporal: " + datosCronos["LineaTemporal"]);
+        Console.WriteLine("Reliquia equipada: " + datosCronos["Reliquia"]);
 
-        // COLA
-        Queue<string> cola = new Queue<string>();
-
-        cola.Enqueue("Juan");
-        cola.Enqueue("Pedro");
-        cola.Enqueue("Maria");
-
-        Console.WriteLine("\n=== COLA ===");
-        Console.WriteLine("Sale: " + cola.Dequeue());
-
-
-        // DICCIONARIO
-        Dictionary<string, string> diccionario =
-            new Dictionary<string, string>();
-
-        diccionario.Add("Nombre", "Juan");
-        diccionario.Add("Tipo", "O+");
-        diccionario.Add("Edad", "26");
-
-        Console.WriteLine("\n=== DICCIONARIO ===");
-
-        Console.WriteLine("Nombre: " + diccionario["Nombre"]);
-        Console.WriteLine("Tipo: " + diccionario["Tipo"]);
-        Console.WriteLine("Edad: " + diccionario["Edad"]);
-
-
-        // ARCHIVO
-        string archivo = "datos.txt";
+        // ARCHIVO (Guardar resumen del estado del juego)
+        string archivo = "reporte_in_the_time.txt";
 
         string informacion =
-            "Nombre: " + diccionario["Nombre"] + "\n" +
-            "Tipo: " + diccionario["Tipo"] + "\n" +
-            "Edad: " + diccionario["Edad"];
+            "Personaje: " + datosCronos["Protagonista"] + "\n" +
+            "Línea temporal: " + datosCronos["LineaTemporal"] + "\n" +
+            "Reliquia equipada: " + datosCronos["Reliquia"] + "\n" +
+            "Enemigos activos restantes: " + string.Join(", ", enemigosActivos);
 
         File.WriteAllText(archivo, informacion);
 
         Console.WriteLine("\n=== ARCHIVO ===");
-        Console.WriteLine("Los datos se guardaron en datos.txt");
+        Console.WriteLine("El estado de Cronos se guardó en " + archivo);
 
         Console.WriteLine("\nPresiona una tecla para terminar...");
         Console.ReadKey();
